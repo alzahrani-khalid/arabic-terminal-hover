@@ -4,7 +4,22 @@ This mod reads terminal cells inside Herdr desktop and shows a temporary Arabic 
 
 ## Install
 
-Run these commands from the repository root. The copy command stops if the destination already exists.
+Open Herdr desktop once, then paste the following block into Terminal. This uses the Herdr checker and Python 3 from Apple’s command line tools. It does not install the Mac menu bar app.
+
+```sh
+hover_src=$(mktemp -d) &&
+git -c advice.detachedHead=false clone -q --depth 1 --branch v0.4.0 \
+  https://github.com/alzahrani-khalid/arabic-terminal-hover.git "$hover_src" &&
+"$hover_src/install.sh" --herdr
+```
+
+If you already have the source, run `./install.sh --herdr` from its root. The installer checks the mod and creates a separate **arabic-hover** layout from Herdr’s stock main layout. It keeps your current layout unchanged. Press **Control-Shift-L** in Herdr to cycle to **arabic-hover**. Hover over an Arabic word to test it. Use the same shortcut to switch back.
+
+To remove the optional setup, switch back to your original layout. Move `layouts/arabic-hover.json` and `mods/arabic-pane` out of the Herdr configuration folder if you no longer use them in any layout.
+
+## Manual setup for custom layouts
+
+For a custom layout, use these steps instead of the automatic setup. From the repository root, copy the mod into the Herdr configuration folder.
 
 ```sh
 home="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"

@@ -4,9 +4,34 @@ Some terminals show Arabic letters separately or in reverse order. Hover over a 
 
 ![Illustration of a terminal log with disconnected Arabic letters in reverse order. The popup under the pointer reads تم حفظ الملف, meaning “File saved”.](docs/arabic-hover.png)
 
+## Install on macOS
+
+**Rex and other supported terminals** · macOS 13 or later · Apple silicon or Intel
+
+Paste the whole block into Terminal. The [installer](install.sh) builds and tests [v0.4.0](https://github.com/alzahrani-khalid/arabic-terminal-hover/releases/tag/v0.4.0) locally, signs the app on your Mac, and opens it from `~/Applications`. Run it as your normal user.
+
+```sh
+hover_src=$(mktemp -d) &&
+git -c advice.detachedHead=false clone -q --depth 1 --branch v0.4.0 \
+  https://github.com/alzahrani-khalid/arabic-terminal-hover.git "$hover_src" &&
+"$hover_src/install.sh"
+```
+
+If macOS offers to install developer tools, finish that step and paste the block again. You can also run `xcode-select --install` to install [Apple’s Command Line Tools](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools/).
+
+1. Look for **ع** in the menu bar. When prompted, allow **Rex Arabic Hover** in **System Settings → Privacy & Security → Accessibility**. Some macOS versions label this **Device Control and Data Access**.
+2. In Rex, run `echo 'تم حفظ الملف'` and hover over the Arabic output. The popup should appear in about a third of a second.
+3. Move the pointer away to dismiss the preview. Use **ع** to pause or quit. After signing out or restarting, open **Rex Arabic Hover** from your Applications folder.
+
+**Herdr users** can skip the Mac app and follow the [Herdr setup](herdr/README.md#install). For a keyboard-only alternative in Rex, see [Rex keyboard shortcut](#rex-keyboard-shortcut).
+
+### Download instead of cloning
+
+Download the [source ZIP](https://github.com/alzahrani-khalid/arabic-terminal-hover/releases/download/v0.4.0/arabic-terminal-hover-0.4.0.zip) and unzip it. In Terminal, type `cd` followed by a space, drag in the extracted folder, and press Return. Run `zsh install.sh`. This release builds on your Mac and includes no precompiled app.
+
 ## Platform support
 
-macOS is the only platform tested so far. The standalone app requires macOS 27 or later.
+Live hover was tested on macOS 27.2.1. See [automated installation checks](https://github.com/alzahrani-khalid/arabic-terminal-hover/actions/workflows/install.yml) for other macOS versions.
 
 | Component | macOS | Windows | Linux |
 | --- | --- | --- | --- |
@@ -14,42 +39,25 @@ macOS is the only platform tested so far. The standalone app requires macOS 27 o
 | Herdr integration | ✅ Tested | Untested | Untested |
 | Rex keyboard shortcut | ✅ Tested | Untested | Untested |
 
-## Quick start
+## Updates and troubleshooting
 
-| Where you work | What to use | How to open the preview |
-| --- | --- | --- |
-| Rex on macOS | [Mac menu bar app](#mac-menu-bar-app) | Pause for about a third of a second |
-| Herdr desktop | [Herdr pane mod](herdr/README.md) | Pause over a word. Hold **⌥ Option** while hovering to switch reading order |
-| Rex, using the keyboard | [Optional Lua action](#rex-keyboard-shortcut) | Press **⌘⌥A** for recent Arabic lines |
+To run installer commands after using the quick install block, enter `cd "$hover_src"` in the same terminal window. For a permanent source folder, use the ZIP above.
 
-The Mac app and Herdr mod run independently. Both work with macOS Hover Text turned off.
-
-## Mac menu bar app
-
-The build targets macOS 27 or later and uses Swift and AppKit. Install the Xcode command line tools, then run these commands from the repository root.
-
-```sh
-zsh macos/build.sh
-open "macos/Rex Arabic Hover.app"
-```
-
-The build runs the Swift checks and signs the app locally. Grant the app Accessibility access when prompted. On the tested Mac, the permission appears under **System Settings → Privacy & Security → Device Control and Data Access**. Rebuilding the app can require granting access again.
-
-Open Rex and hover over an Arabic word. Use the **ع** menu to pause or quit. The app starts manually.
-
-The helper checks the frontmost app, the owner of the window under the pointer, and the terminal accessibility element. [TerminalScope.swift](macos/TerminalScope.swift) lists recognized bundle identifiers. Other terminals need to expose readable text through Accessibility. An identifier alone does not guarantee that hover will work. Herdr uses its own [pane mod](herdr/README.md).
+- **Update** — Quit the helper from **ع** and run the current install block again. An unchanged build keeps its existing signature. A replacement build may require granting Accessibility access again.
+- **No popup** — Check the status in **ع**. If it says **Access needed**, select **Accessibility Access…**. If access already appears enabled, turn it off and on again for the installed copy. Click the terminal window and pause over an Arabic word in the terminal text area.
+- **Multiple copies** — Quit the old one before installing. Keep the new app in `~/Applications`. From the extracted project folder, `./install.sh --check` verifies the installed app and reports which copy is running.
+- **Remove** — Quit the app, then run `./install.sh --uninstall` from the project folder or move the app to the Trash. Revoke its Accessibility permission in System Settings. Optional integrations are separate.
+- **Restore** — Before an upgrade or scripted removal, the installer saves the previous app in `~/Library/Application Support/Rex Arabic Hover/Backups/`. Quit the helper, move the current copy aside, and extract the desired backup into `~/Applications`.
 
 ## Rex keyboard shortcut
 
-To enable the optional command, copy [arabic_preview.lua](rex/arabic_preview.lua) into `~/.config/rex/`. Add this line to the existing `~/.config/rex/init.lua`.
+For keyboard access to recent Arabic lines, run `./install.sh --rex-shortcut` from the project folder. This installs the optional [Lua action](rex/arabic_preview.lua) and adds `require("arabic_preview")` to `~/.config/rex/init.lua`. The installer backs up the existing configuration before changing it. Reload Rex and press **⌘⌥A**. Press **Return** on a result to see its original line.
 
-```lua
-require("arabic_preview")
-```
-
-Reload the Rex configuration. Press **⌘⌥A** to open recent Arabic output, then press **Return** on a result to see its original line. The action reads the tail of the focused terminal only when invoked.
+For manual setup, copy the Lua file to `~/.config/rex/` and add the same line to `init.lua`. To remove it, delete that line and the copied file, then reload Rex.
 
 ## Privacy and limits
+
+The Mac helper only considers [recognized terminal apps](macos/TerminalScope.swift) and needs them to expose accessible text. Some terminal views do not. The helper also verifies the window under the pointer when transparent overlays are present.
 
 The previews run locally. They do not use screenshots, the clipboard, a network service, or a terminal transcript log. The Mac helper has a system-level permission and restricts its own reads to supported terminal apps. The Herdr mod uses the terminal cells available inside Herdr.
 
@@ -57,4 +65,6 @@ Both hover previews work one terminal row at a time. Font metrics, zoom, wide ch
 
 ## Verification
 
-The [Mac build](macos/build.sh) checks app filtering, secure fields, overlapping windows, Arabic text handling, text layout and popup placement. The [Herdr checks](herdr/README.md#checks) use synthetic terminal rows to exercise direction, positioning and dismissal. Both components were tested on macOS 27.2.1.
+Run `./tests/install.sh` on a Mac to test installation, updates, rollback protection, removal and optional integration setup in a disposable home directory. This never launches the menu bar app.
+
+The [Mac build](macos/build.sh) checks app filtering, secure fields, overlapping windows, Arabic text handling, text layout and popup placement. The [Herdr checks](herdr/README.md#checks) use synthetic terminal rows to exercise direction, positioning and dismissal.

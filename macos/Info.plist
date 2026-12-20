@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>local.rex.arabic-hover</string>
+  <key>CFBundleDisplayName</key><string>Rex Arabic Hover</string>
+  <key>CFBundleName</key><string>Rex Arabic Hover</string>
+  <key>CFBundleExecutable</key><string>RexArabicHover</string>
+  <key>CFBundleVersion</key><string>3</string>
+  <key>CFBundleShortVersionString</key><string>0.3</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>LSUIElement</key><true/>
+  <key>LSMinimumSystemVersion</key><string>27.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSAccessibilityUsageDescription</key><string>Read text under the pointer in supported terminal apps to show Arabic phrases in reading order.</string>
+</dict>
+</plist>

@@ -1,0 +1,12 @@
+.DS_Store
+*.app/
+*.dmg
+*.zip
+*.dSYM/
+.build/
+__pycache__/
+*.pyc
+*.error
+.env
+herdr/mods/*/gpui-kit.d.ts
+herdr/mods/*/jsconfig.json

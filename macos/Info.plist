@@ -10,7 +10,7 @@
   <key>CFBundleShortVersionString</key><string>0.4</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>LSUIElement</key><true/>
-  <key>LSMinimumSystemVersion</key><string>27.0</string>
+  <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSAccessibilityUsageDescription</key><string>Read text under the pointer in supported terminal apps to show Arabic phrases in reading order.</string>
 </dict>

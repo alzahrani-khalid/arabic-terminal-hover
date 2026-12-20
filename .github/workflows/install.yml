@@ -1,0 +1,37 @@
+name: Install checks
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Clean install on ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel, macos-26]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Report toolchain and architecture
+        run: |
+          sw_vers
+          uname -m
+          swiftc --version
+      - name: Test installer in a disposable home folder
+        run: ./tests/install.sh
+      - name: Test popup behavior and Arabic text layout
+        run: |
+          node herdr/tests/arabic-pane/test-grid.mjs
+          node herdr/tests/arabic-pane/test-hover.mjs
+          node herdr/tests/arabic-pane/test-order.mjs
+          swift herdr/tests/arabic-pane/rtl-check.swift

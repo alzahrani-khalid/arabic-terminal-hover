@@ -1,7 +1,32 @@
 import AppKit
 import CoreText
 @main struct Checks {
+    static func checkOverlays() {
+        func window(_ owner: Int, _ level: Int, alpha: Double = 1) -> [String: Any] {
+            [kCGWindowOwnerPID as String: owner, kCGWindowLayer as String: level,
+             kCGWindowAlpha as String: alpha,
+             kCGWindowBounds as String: CGRect(x: 0, y: 0, width: 200, height: 100).dictionaryRepresentation]
+        }
+        let rex = window(42, 0), other = window(43, 0)
+        let overlay = window(44, 102), cursor = window(45, Int(CGWindowLevelForKey(.cursorWindow)))
+        func accepted(_ windows: [[String: Any]], hit: pid_t?) -> Bool {
+            TerminalScope.ownsPoint(CGPoint(x: 30, y: 20), bundleID: "com.superlogical.rex",
+                                    pid: 42, windows: windows) { hit }
+        }
+        precondition(accepted([rex], hit: nil))
+        precondition(accepted([window(43, 0, alpha: 0), rex], hit: nil))
+        precondition(accepted([cursor, overlay, rex], hit: 42))
+        precondition(!accepted([cursor, overlay, rex], hit: 44))
+        precondition(!accepted([overlay, rex], hit: nil))
+        precondition(!accepted([cursor, overlay, other, rex], hit: 42))
+        precondition(!accepted([other, rex], hit: 42))
+        precondition(!accepted([overlay], hit: 42))
+        precondition(!accepted([], hit: 42))
+        print("Passed click-through cursor and overlay checks")
+    }
+
     static func main() {
+        checkOverlays()
         for app in ["com.superlogical.rex", "dev.herdr.app", "com.stablyai.orca",
                     "com.apple.Terminal", "dev.warp.Warp-Stable", "com.googlecode.iterm2",
                     "com.mitchellh.ghostty", "com.github.wez.wezterm", "net.kovidgoyal.kitty",

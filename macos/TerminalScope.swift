@@ -48,15 +48,34 @@ enum TerminalScope: Equatable {
               let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements],
                                                     kCGNullWindowID) as? [[String:Any]] else { return false }
         let xy = CGPoint(x: point.x, y: primary.frame.maxY - point.y)
-        // The Dock owns a transparent display-sized layer over tiled windows.
-        for entry in list {
+        return ownsPoint(xy, bundleID: app.bundleIdentifier, pid: app.processIdentifier, windows: list) {
+            // Only ask for the process at this point, never the contents of another app.
+            var element: AXUIElement?
+            guard AXUIElementCopyElementAtPosition(AXUIElementCreateSystemWide(), Float(xy.x),
+                                                    Float(xy.y), &element) == .success,
+                  let element else { return nil }
+            var owner: pid_t = 0
+            return AXUIElementGetPid(element, &owner) == .success ? owner : nil
+        }
+    }
+
+    static func ownsPoint(_ xy: CGPoint, bundleID: String?, pid: pid_t,
+                          windows: [[String: Any]], hitOwner: () -> pid_t?) -> Bool {
+        guard match(bundleID) != nil, pid > 0 else { return false }
+        var hasOverlay = false
+        for entry in windows {
             guard let layer = entry[kCGWindowLayer as String] as? NSNumber, layer.intValue >= 0,
-                  !(layer.intValue == CGWindowLevelForKey(.dockWindow) && entry[kCGWindowOwnerName as String] as? String == "Dock"),
                   let alpha = entry[kCGWindowAlpha as String] as? NSNumber, alpha.doubleValue > 0,
                   let bounds = entry[kCGWindowBounds as String] as? NSDictionary,
                   let rect = CGRect(dictionaryRepresentation: bounds), rect.contains(xy) else { continue }
             let owner = (entry[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value
-            return allows(app.bundleIdentifier, pid: app.processIdentifier, windowOwner: owner)
+            if allows(bundleID, pid: pid, windowOwner: owner) {
+                return !hasOverlay || hitOwner() == pid
+            }
+            // A normal window in front always blocks. Cursor and overlay windows
+            // can be click-through, but only trust them if Accessibility agrees.
+            if layer.intValue == 0 { return false }
+            hasOverlay = true
         }
         return false
     }

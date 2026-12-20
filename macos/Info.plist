@@ -6,8 +6,8 @@
   <key>CFBundleDisplayName</key><string>Rex Arabic Hover</string>
   <key>CFBundleName</key><string>Rex Arabic Hover</string>
   <key>CFBundleExecutable</key><string>RexArabicHover</string>
-  <key>CFBundleVersion</key><string>3</string>
-  <key>CFBundleShortVersionString</key><string>0.3</string>
+  <key>CFBundleVersion</key><string>4</string>
+  <key>CFBundleShortVersionString</key><string>0.4</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>LSUIElement</key><true/>
   <key>LSMinimumSystemVersion</key><string>27.0</string>

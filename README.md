@@ -1,8 +1,8 @@
 # Arabic Terminal Hover
 
-Hover over an Arabic word in your terminal to read the surrounding phrase from right to left. The preview keeps vowel marks with their letters and preserves the order of digits. Your terminal output stays unchanged.
+Some terminals show Arabic letters separately or in reverse order. Hover over a word to read the phrase from right to left with the letters joined correctly. The preview preserves vowel marks and number order without changing the terminal output.
 
-In a log line like `[INFO] تم حفظ الملف`, hover over **حفظ** to see **تم حفظ الملف** in the preview.
+![Illustration of a terminal log with disconnected Arabic letters in reverse order. The popup under the pointer reads تم حفظ الملف, meaning “File saved”.](docs/arabic-hover.png)
 
 | Where you work | What to use | How to open the preview |
 | --- | --- | --- |

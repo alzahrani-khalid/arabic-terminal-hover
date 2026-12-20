@@ -4,6 +4,18 @@ Some terminals show Arabic letters separately or in reverse order. Hover over a 
 
 ![Illustration of a terminal log with disconnected Arabic letters in reverse order. The popup under the pointer reads تم حفظ الملف, meaning “File saved”.](docs/arabic-hover.png)
 
+## Platform support
+
+macOS is the only platform tested so far. The standalone app requires macOS 27 or later.
+
+| Component | macOS | Windows | Linux |
+| --- | --- | --- | --- |
+| Automatic Arabic Hover (standalone app) | ✅ Tested | ❌ Unsupported | ❌ Unsupported |
+| Herdr integration | ✅ Tested | Untested | Untested |
+| Rex keyboard shortcut | ✅ Tested | Untested | Untested |
+
+## Quick start
+
 | Where you work | What to use | How to open the preview |
 | --- | --- | --- |
 | Rex on macOS | [Mac menu bar app](#mac-menu-bar-app) | Pause for about a third of a second |

@@ -1,8 +1,8 @@
 # Arabic Terminal Hover
 
-Pause over an Arabic word in a terminal to read it in a small right-to-left preview. The original terminal line stays unchanged.
+Hover over an Arabic word in your terminal to read the surrounding phrase from right to left. The preview keeps vowel marks with their letters and preserves the order of digits. Your terminal output stays unchanged.
 
-For example, hovering over the Arabic in “word تَجْرِي on page 98” shows just **تَجْرِي** with its vowel marks. No copying or text selection is needed.
+In a log line like `[INFO] تم حفظ الملف`, hover over **حفظ** to see **تم حفظ الملف** in the preview.
 
 | Where you work | What to use | How to open the preview |
 | --- | --- | --- |

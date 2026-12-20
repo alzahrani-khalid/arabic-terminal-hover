@@ -44,7 +44,7 @@ Herdr reloads the layout when you save it. If the layout doesn't load, look for 
 
 ## Use
 
-Activate Herdr and pause over **تَجْرِي**. Move the pointer away or click to dismiss the preview. It also expires after four seconds, even if the parent pane reloads.
+In an active Herdr terminal, pause the pointer over any Arabic word. Move the pointer away or click to dismiss the preview. It also expires after four seconds, even if the parent pane reloads.
 
 Some programs put the letters into visual order before printing them. The mod scores both orders with local Arabic letter patterns. It keeps vowel marks attached to letters and preserves the order of digits. If a word reads backwards, move off it and hold **⌥ Option** while hovering again.
 

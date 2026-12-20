@@ -109,11 +109,11 @@ function fakeElement() {
   return el;
 }
 const ui = readMod({...api,div:fakeElement},previewAt,forDisplay);
-const old = {overlay:'fake-window', phrase:'يرِجْتَ'};
+const old = {overlay:'fake-window', phrase:'تظَفِحُ'};
 ui.bubble(old,{});
 assert.deepEqual(actions,{});
 ui.bubble({...old, phrase:forDisplay(old.phrase),origin:{x:120,y:200}, expires:Date.now()+4000},{});
-assert.equal(actions.display, '\u2067تَجْرِي\u2069');
+assert.equal(actions.display, '\u2067حُفِظَت\u2069');
 actions.on_window_mouse_move({position:{x:121,y:201}});
 assert.equal(closed,8);
 actions.on_window_mouse_move({position:{x:125,y:201}});
